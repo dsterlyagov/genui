@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "data": {
+        "badges": [
+          {
+            "label": "Выплачено",
+            "kind": "success",
+            "size": "2xs",
+            "iconName": "check",
+            "colorIcon": "#00875A"
+          }
+        ]
+      }
+    }
+  ]
+}

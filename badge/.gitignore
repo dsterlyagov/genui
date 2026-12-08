@@ -1,0 +1,35 @@
+cat > .gitignore <<'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated experiment results
+results/
+
+# Caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+# IDE
+.idea/
+.vscode/
+
+# System files
+.DS_Store
+
+# Temporary files
+*.bak
+*.tmp
+*.log
+
+# Local environment
+.env
+.env.*
+EOF

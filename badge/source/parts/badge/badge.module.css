@@ -1,0 +1,137 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-gap-horizontal-xs);
+    border-radius: var(--corner-radius-round);
+    color: inherit;
+    font: var(--font-body-xs-regular);
+    letter-spacing: var(--font-body-xs-regular-letter-spacing);
+    white-space: nowrap;
+}
+
+/* Size variants */
+.sizeXs {
+    font: var(--font-body-xs-regular);
+    letter-spacing: var(--font-body-xs-regular-letter-spacing);
+}
+
+.sizeM {
+    font: var(--font-body-m-regular);
+    letter-spacing: var(--font-body-m-regular-letter-spacing);
+}
+
+/* No icon padding */
+.noIcon {
+    padding: var(--spacing-padding-vertical-xs) var(--spacing-padding-horizontal-m);
+}
+
+.sizeM.noIcon {
+    padding: var(--spacing-padding-vertical-s) var(--spacing-padding-horizontal-l);
+}
+
+/* Icon left */
+.hasIcon.iconLeft {
+    padding: var(--spacing-padding-vertical-xs) var(--spacing-gap-vertical-m) var(--spacing-padding-vertical-xs)
+        var(--spacing-gap-vertical-xs);
+}
+
+.sizeM.hasIcon.iconLeft {
+    padding: var(--spacing-padding-vertical-s) var(--spacing-padding-horizontal-l) var(--spacing-padding-vertical-s)
+        var(--spacing-padding-horizontal-m);
+}
+
+/* Icon right */
+.hasIcon.iconRight {
+    padding: var(--spacing-padding-vertical-xs) var(--spacing-gap-vertical-xs) var(--spacing-padding-vertical-xs)
+        var(--spacing-gap-vertical-m);
+}
+
+.sizeM.hasIcon.iconRight {
+    padding: var(--spacing-padding-vertical-s) var(--spacing-padding-horizontal-m) var(--spacing-padding-vertical-s)
+        var(--spacing-padding-horizontal-l);
+}
+
+/* Icon styling */
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: inherit;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.iconGlyph {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.remoteIcon {
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: currentColor;
+}
+
+.remoteIcon :global(svg) {
+    width: 100%;
+    height: 100%;
+}
+
+.remoteIcon :global(path),
+.remoteIcon :global(circle),
+.remoteIcon :global(rect),
+.remoteIcon :global(ellipse),
+.remoteIcon :global(polygon),
+.remoteIcon :global(line),
+.remoteIcon :global(polyline) {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.label {
+    font: var(--font-body-xs-regular);
+    letter-spacing: var(--font-body-xs-regular-letter-spacing);
+    color: inherit;
+    white-space: nowrap;
+}
+
+.customLabelSize {
+    font: var(--font-body-m-regular);
+}
+
+/* Badge 2XS: independent geometry from Figma; do not modify XS / M. */
+.size2Xs {
+    font: var(--font-body-2xs-regular);
+    letter-spacing: var(--font-body-2xs-regular-letter-spacing);
+    gap: var(--spacing-gap-horizontal-2xs);
+}
+
+.label2Xs {
+    font: var(--font-body-2xs-regular);
+    letter-spacing: var(--font-body-2xs-regular-letter-spacing);
+}
+
+.size2Xs.noIcon {
+    padding: var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-s);
+}
+
+.size2Xs.hasIcon.iconLeft {
+    padding: var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-xs)
+        var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-s);
+}
+
+.size2Xs.hasIcon.iconRight {
+    padding: var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-s)
+        var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-xs);
+}
+
+.size2Xs .icon {
+    width: 14px;
+    height: 14px;
+}

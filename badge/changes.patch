@@ -1,0 +1,139 @@
+--- a/parts/badge/badge.tsx
++++ b/parts/badge/badge.tsx
+@@ -19,7 +19,7 @@
+ export type BadgeKind = 'default' | 'success' | 'warning' | 'error' | 'info' | 'brand' | 'secondary'
+ export type BadgeCorners = 'Square' | 'Circle'
+ export type BadgeFill = 'no' | 'transparent' | 'solid'
+-export type BadgeSize = 'xs' | 'm'
++export type BadgeSize = '2xs' | 'xs' | 'm'
+ export type BadgeIconName = SystemIconNames
+ 
+ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+@@ -36,6 +36,8 @@
+     colorText?: string
+     /** Пользовательский цвет подложки. */
+     colorSurface?: string
++    /** Цвет иконки в формате CSS; без него используется прежнее поведение. */
++    colorIcon?: string
+     corners?: BadgeCorners
+     /** Text and icon size. */
+     size?: BadgeSize
+@@ -47,15 +49,19 @@
+ }
+ 
+ const ICON_SIZE = 16
+-const ICON_STYLE: CSSProperties = { width: ICON_SIZE, height: ICON_SIZE }
++// Badge 2XS: 14px is chosen to fit the 14px text line in an 18px badge with 2XS vertical padding.
++// The exact icon layer size must still be validated against Figma.
++const ICON_SIZE_2XS = 14
+ 
+-const renderErrorIcon = () => <ImageErrorIcon className={Styles.iconGlyph} style={ICON_STYLE} color="currentColor" />
++const renderErrorIcon = (iconSize: number, color: string) => (
++    <ImageErrorIcon className={Styles.iconGlyph} style={{ width: iconSize, height: iconSize }} color={color} />
++)
+ 
+-const renderNamedIcon = (name: SystemIconNames | undefined) => {
+-    if (!name) return renderErrorIcon()
++const renderNamedIcon = (name: SystemIconNames | undefined, iconSize: number, color: string) => {
++    if (!name) return renderErrorIcon(iconSize, color)
+     const IconComponent = getSystemIconComponent(name)
+-    if (!IconComponent) return renderErrorIcon()
+-    return <IconComponent className={Styles.iconGlyph} style={ICON_STYLE} color="currentColor" />
++    if (!IconComponent) return renderErrorIcon(iconSize, color)
++    return <IconComponent className={Styles.iconGlyph} style={{ width: iconSize, height: iconSize }} color={color} />
+ }
+ 
+ const resolvePalette = (kind: BadgeKind, isConstantDark: boolean, fill: BadgeFill) => {
+@@ -127,6 +133,7 @@
+     fill: fillProp,
+     colorText,
+     colorSurface,
++    colorIcon,
+     corners = 'Circle',
+     size = 'xs',
+     iconPosition = 'left',
+@@ -146,11 +153,15 @@
+     const text = colorText ?? palette.text
+     const surfaceColor = fill === 'no' ? 'transparent' : (colorSurface ?? palette.surface)
+     const { icon: iconColor } = palette
+-    const isXs = size === 'xs'
++    const sizeClass = size === '2xs' ? Styles.size2Xs : size === 'xs' ? Styles.sizeXs : Styles.sizeM
++    const iconSize = size === '2xs' ? ICON_SIZE_2XS : ICON_SIZE
+ 
+-    const namedIcon = useMemo(() => renderNamedIcon(iconName), [iconName])
++    const namedIcon = useMemo(
++        () => renderNamedIcon(iconName, iconSize, colorIcon ?? 'currentColor'),
++        [iconName, iconSize, colorIcon]
++    )
+ 
+-    const iconNode = resolveIconNode(iconUrl, iconName, remoteIconFailed, iconColor, namedIcon, () =>
++    const iconNode = resolveIconNode(iconUrl, iconName, remoteIconFailed, colorIcon ?? iconColor, namedIcon, () =>
+         setRemoteIconFailed(true)
+     )
+ 
+@@ -163,7 +174,7 @@
+         <span
+             className={clsx(
+                 Styles.badge,
+-                isXs ? Styles.sizeXs : Styles.sizeM,
++                sizeClass,
+                 hasIcon ? Styles.hasIcon : Styles.noIcon,
+                 iconPosition === 'left' ? Styles.iconLeft : Styles.iconRight,
+                 className
+@@ -172,7 +183,7 @@
+             {...props}
+         >
+             {renderPositionedIcon(hasIcon, iconPosition, 'left', iconNode)}
+-            <span className={customLabelSize ? Styles.customLabelSize : Styles.label}>{label}</span>
++            <span className={size === '2xs' ? Styles.label2Xs : customLabelSize ? Styles.customLabelSize : Styles.label}>{label}</span>
+             {renderPositionedIcon(hasIcon, iconPosition, 'right', iconNode)}
+         </span>
+     )
+--- a/parts/badge/badge.module.css
++++ b/parts/badge/badge.module.css
+@@ -104,3 +104,34 @@
+ .customLabelSize {
+     font: var(--font-body-m-regular);
+ }
++
++/* Badge 2XS: independent geometry from Figma; do not modify XS / M. */
++.size2Xs {
++    font: var(--font-body-2xs-regular);
++    letter-spacing: var(--font-body-2xs-regular-letter-spacing);
++    gap: var(--spacing-gap-horizontal-2xs);
++}
++
++.label2Xs {
++    font: var(--font-body-2xs-regular);
++    letter-spacing: var(--font-body-2xs-regular-letter-spacing);
++}
++
++.size2Xs.noIcon {
++    padding: var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-s);
++}
++
++.size2Xs.hasIcon.iconLeft {
++    padding: var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-xs)
++        var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-s);
++}
++
++.size2Xs.hasIcon.iconRight {
++    padding: var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-s)
++        var(--spacing-padding-vertical-2xs) var(--spacing-padding-horizontal-xs);
++}
++
++.size2Xs .icon {
++    width: 14px;
++    height: 14px;
++}
+--- a/list-view/elements/field-renderer/field-renderer.tsx
++++ b/list-view/elements/field-renderer/field-renderer.tsx
+@@ -157,6 +157,8 @@
+                                             style={{ alignItems: 'center' }}
+                                             key={badge.label}
+                                             label={badge.label}
++                                            size={badge.size}
++                                            colorIcon={badge.colorIcon}
+                                             surface={badge.surface}
+                                             iconName={badge.iconName}
+                                             iconPosition={badge.iconPosition}
